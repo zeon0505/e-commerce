@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Custom Coklat-Putih (Earth Tone) Styles */
+@layer base {
+    :root {
+        /* Earth Tone / Brown-White Palette */
+        --bg-main: #ffffff;
+        --bg-secondary: #fdfbf7;
+        /* Warm white/Beige tint */
+        --bg-tertiary: #f3f3f3;
+
+        --text-primary: #2c2c2c;
+        --text-secondary: #6b6b6b;
+
+        --accent: #d4a574;
+        /* Original Brown/Gold */
+        --accent-dark: #b88b5c;
+        --accent-light: #e8d4c4;
+
+        --glass-bg: rgba(255, 255, 255, 0.85);
+        --glass-border: rgba(212, 165, 116, 0.2);
+        /* Subtle brown border */
+
+        --card-hover: rgba(212, 165, 116, 0.05);
+    }
+
+    body {
+        font-family: 'Outfit', sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+}
+
+@layer components {
+    .container-custom {
+        @apply max-w-[1280px] mx-auto px-8;
+    }
+
+    .btn-custom {
+        @apply inline-flex items-center gap-2 px-8 py-3 rounded-full font-medium text-[0.95rem] transition-all duration-300 ease-[cubic-bezier(0.4, 0, 0.2, 1)] no-underline cursor-pointer border-none;
+    }
+
+    .btn-primary-custom {
+        background: var(--text-primary);
+        /* Dark button */
+        color: #ffffff;
+    }
+
+    .btn-primary-custom:hover {
+        background: var(--accent);
+        /* Brown hover */
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(212, 165, 116, 0.3);
+    }
+
+    .btn-outline-custom {
+        background: transparent;
+        border: 2px solid var(--text-primary);
+        color: var(--text-primary);
+    }
+
+    .btn-outline-custom:hover {
+        background: var(--text-primary);
+        color: #ffffff;
+    }
+
+    /* Navbar Custom Glass Light */
+    .navbar-glass {
+        @apply fixed left-1/2 -translate-x-1/2 w-[90%] max-w-[1200px] flex justify-between items-center transition-all duration-300 z-[1000];
+        top: 2rem;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 1rem 2rem;
+        flex-wrap: nowrap;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    }
+
+    .navbar-glass.scrolled {
+        top: 1rem;
+        padding: 0.8rem 2rem;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+        @apply text-2xl font-bold text-[var(--text-primary)] no-underline tracking-wide;
+    }
+
+    .logo span {
+        color: var(--accent);
+    }
+
+    .nav-links {
+        @apply flex gap-10 list-none;
+    }
+
+    .nav-link-custom {
+        @apply text-[var(--text-secondary)] no-underline font-normal transition-colors duration-300 text-[0.95rem];
+    }
+
+    .nav-link-custom:hover,
+    .nav-link-custom.active {
+        color: var(--accent);
+    }
+
+    .icon-btn {
+        @apply bg-transparent border-none text-[var(--text-primary)] text-xl cursor-pointer relative;
+    }
+
+    .icon-btn:hover {
+        color: var(--accent);
+    }
+
+    .cart-count {
+        @apply absolute -top-[5px] -right-[5px] bg-[var(--text-primary)] text-white text-[0.7rem] font-bold w-[18px] h-[18px] rounded-full flex items-center justify-center;
+    }
+}
+
+@layer utilities {
+    .section-title {
+        @apply text-[2.5rem] font-light mb-12 text-center -tracking-[0.02em] text-[var(--text-primary)];
+    }
+
+    .section-title span {
+        @apply font-semibold text-[var(--accent)];
+    }
+
+    .text-accent {
+        color: var(--accent);
+    }
+
+    .text-secondary-custom {
+        color: var(--text-secondary);
+    }
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
